@@ -1,0 +1,28 @@
+name: Build Icon Gallery
+on:
+  workflow_dispatch:
+  push:
+    branches: ["**"]
+    paths: ["icon-gallery/**"]
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Use Icon Gallery as the project root
+        run: |
+          mkdir -p /tmp/proj && cp -r icon-gallery/. /tmp/proj
+          find . -mindepth 1 -maxdepth 1 ! -name .git -exec rm -rf {} +
+          cp -r /tmp/proj/. .
+      - uses: geode-sdk/build-geode-mod-docker@v1
+        with:
+          target: win
+          sdk: v6.1.0
+          upload: true
+  merge:
+    needs: [build]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: geode-sdk/build-geode-mod-docker/merge@v1
+        with:
+          upload: true
