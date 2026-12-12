@@ -66,8 +66,8 @@ class $modify(DuskyPL, PlayLayer) {
         bool granted = false;
     };
 
-    bool init(GJGameLevel* level, bool useReplay, bool dontCreateObjects) {
-        if (!PlayLayer::init(level, useReplay, dontCreateObjects)) return false;
+    bool init(GJGameLevel* level, bool dontCreateObjects) {
+        if (!PlayLayer::init(level, dontCreateObjects)) return false;
         int lid = level->m_levelID.value();
         if (lid > 0) {
             auto url = fmt::format("{}?levelID={}", Mod::get()->getSettingValue<std::string>("url"), lid);
@@ -112,7 +112,7 @@ class $modify(DuskyPL, PlayLayer) {
                     }
                 }
             }
-            GameManager::get()->save();
+            GameManager::get()->save(false);
         }
         PlayLayer::levelComplete();
     }
